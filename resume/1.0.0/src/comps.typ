@@ -1,5 +1,3 @@
-#import "@local/lib:1.0.0": mod
-
 #let section-title(title) = {
   v(15pt)
   upper(text(weight: "bold", size: 11pt, tracking: 1.2pt)[#title])
@@ -27,8 +25,8 @@
     let years = calc.floor(time.days() / 365)
     dur = str(years) + " Jahre"
   }
-  if (mod(time.days(), 365) > 30) {
-    dur += " " + str(calc.floor(mod(time.days(), 365) / 30)) + " Monate"
+  if (calc.rem(time.days(), 365) > 30) {
+    dur += " " + str(calc.floor(calc.rem(time.days(), 365) / 30)) + " Monate"
   }
   grid(
     columns: (1fr, auto),
